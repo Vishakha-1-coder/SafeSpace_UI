@@ -1,0 +1,128 @@
+/* Hero Section */
+.landing-container {
+  min-height: calc(100vh - 80px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center; /* Vertically centers the content */
+  gap: 2rem;
+  padding: 2rem 4rem; /* Adjusted padding to bring content up */
+}
+
+/* Content on the left */
+.landing-content {
+  animation: slideInLeft 0.6s ease-out;
+}
+.landing-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+.landing-title .highlight {
+  color: var(--accent-primary);
+}
+.landing-subtitle {
+  font-size: 1.1rem;
+  max-width: 500px;
+  margin-bottom: 2.5rem;
+}
+.landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+  border-radius: var(--border-radius);
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.landing-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -10px var(--accent-primary);
+}
+
+/* Visual on the right (Robot) */
+.landing-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.landing-visual img {
+  max-width: 100%;
+  height: auto;
+  animation: floatAnimation 3s ease-in-out infinite alternate;
+}
+
+/* Services Section */
+.services-section {
+  padding: 4rem;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+.services-title {
+  text-align: center;
+  font-size: 2.25rem;
+  color: var(--text-headings);
+  margin-bottom: 3rem;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.service-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  text-align: center;
+  transition: all 0.25s ease;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-primary);
+}
+.service-icon {
+  font-size: 2.5rem;
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+}
+.service-card h3 {
+  font-size: 1.25rem;
+  color: var(--text-headings);
+  margin-bottom: 0.75rem;
+}
+.service-card p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Keyframe Animations */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes floatAnimation {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-15px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .landing-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 2rem;
+  }
+  .landing-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .landing-visual { display: none; }
+  .services-section { padding: 3rem 2rem; }
+}

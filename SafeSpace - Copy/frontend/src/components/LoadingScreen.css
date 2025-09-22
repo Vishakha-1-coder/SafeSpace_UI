@@ -1,0 +1,43 @@
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  text-align: center;
+  background-color: var(--bg-primary);
+}
+
+.lottie-container {
+  width: 250px; /* Adjust size as needed */
+  margin-bottom: 1rem;
+}
+
+.loading-text p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.loading-bar {
+  width: 250px;
+  height: 6px;
+  background-color: var(--bg-card);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
+  border-radius: 3px;
+  /* NEW: Add a subtle animation to the bar */
+  animation: loading-animation 2.5s ease-in-out infinite;
+}
+
+@keyframes loading-animation {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

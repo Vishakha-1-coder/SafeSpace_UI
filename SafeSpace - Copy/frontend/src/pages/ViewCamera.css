@@ -1,0 +1,25 @@
+.camera-card {
+  padding: 15px;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  background-color: #fff;
+  transition: border 0.3s ease;
+  position: relative;
+}
+
+.camera-card.anomaly {
+  border: 3px solid red;
+  background-color: #ffe6e6;
+}
+
+.anomaly-alert {
+  color: red;
+  font-weight: bold;
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background-color: #fff0f0;
+  padding: 4px 8px;
+  border-radius: 8px;
+}

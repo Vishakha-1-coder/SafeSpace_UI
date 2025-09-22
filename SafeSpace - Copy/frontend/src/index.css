@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #020c1b;
+  --bg-secondary: #0a192f;
+  --bg-card: #112240;
+  --bg-card-light: #233554;
+  --border-color: #303C55;
+  --text-primary: #ccd6f6;
+  --text-secondary: #8892b0;
+  --text-headings: #e6f1ff;
+  --accent-primary: #64ffda; /* Cyan */
+  --accent-secondary: #7e57c2; /* Purple */
+  --accent-error: #ff5277;   /* Pink/Red */
+  --accent-success: #32de84; /* Green */
+  --accent-warning: #ffc107; /* Yellow */
+  --font-sans: 'Inter', sans-serif;
+  --border-radius: 6px;
+  --shadow-primary: rgba(2, 12, 27, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-headings);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: var(--accent-primary);
+  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+a:hover {
+  color: var(--text-headings);
+}
+
+/* General utility for empty states */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  background-color: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius);
+  margin-top: 2rem;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: var(--accent-secondary);
+}

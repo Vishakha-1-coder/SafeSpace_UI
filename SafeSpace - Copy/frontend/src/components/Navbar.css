@@ -1,0 +1,97 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  /* This is the key change: pushes brand and links to opposite ends */
+  justify-content: space-between;
+  padding: 0 2rem;
+  background-color: rgba(10, 25, 47, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 100;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar-brand .logo-icon { font-size: 2rem; }
+.navbar-brand h1 { font-size: 1.5rem; }
+
+/* NEW: This container holds all the links and buttons */
+.navbar-links-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 2rem; /* Controls spacing between each nav item */
+}
+
+/* This style correctly aligns the icon and text within each link */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  position: relative;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+}
+
+.nav-link.active {
+  color: var(--accent-primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0);
+  transition: transform 0.25s ease-out;
+}
+
+.nav-link:hover {
+  color: var(--accent-primary);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.navbar-button {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--border-radius);
+  color: var(--accent-primary);
+  background-color: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  font-family: var(--font-sans); /* Ensure font consistency */
+  font-size: 0.9rem; /* Ensure font consistency */
+}
+
+.navbar-button:hover {
+  background-color: rgba(100, 255, 218, 0.1);
+}
+
+.navbar-button.logout {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-color: var(--accent-error);
+  color: var(--accent-error);
+}
+
+.navbar-button.logout:hover {
+  background-color: rgba(255, 82, 119, 0.1);
+}

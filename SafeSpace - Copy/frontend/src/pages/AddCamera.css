@@ -1,0 +1,191 @@
+/* Main container for proper centering and max-width on larger screens */
+.add-camera-container {
+  max-width: 1100px;
+  margin: 0 auto 4rem auto;
+  padding: 0 1rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Main Page Header */
+.page-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+.page-header h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-headings);
+}
+.page-header p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 550px;
+  margin: 0.5rem auto 0;
+}
+
+/* Section for Choosing Analysis Method */
+.analysis-type-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.analysis-option {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.analysis-option svg {
+  font-size: 2.5rem;
+  color: var(--accent-secondary);
+  margin-bottom: 1.5rem;
+  transition: color 0.25s ease;
+}
+.analysis-option h4 { font-size: 1.25rem; color: var(--text-headings); margin-bottom: 0.5rem; }
+.analysis-option p { font-size: 0.9rem; color: var(--text-secondary); }
+.analysis-option:hover { transform: translateY(-5px); border-color: var(--accent-primary); }
+.analysis-option.active {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(100, 255, 218, 0.15);
+  background-color: var(--bg-card-light);
+}
+.analysis-option.active svg { color: var(--accent-primary); }
+
+/* Configuration Section & Main Form Card */
+.config-section { animation: fadeIn 0.5s ease; margin-bottom: 4rem; }
+.content-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 2.5rem;
+}
+.card-title {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.camera-form { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.form-group { width: 100%; }
+.form-group.full-width { grid-column: 1 / -1; }
+.form-group label { display: block; margin-bottom: 0.75rem; font-weight: 500; }
+.input-group { position: relative; }
+.input-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+.form-input {
+  width: 100%;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 0.9rem 1rem 0.9rem 2.75rem;
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+}
+.file-input { width: 100%; color: var(--text-secondary); font-size: 0.9rem; }
+.file-input::file-selector-button {
+  margin-right: 1rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card-light);
+  padding: 0.6rem 1rem;
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.file-input::file-selector-button:hover { background-color: var(--border-color); }
+
+/* Progress Bar */
+.progress-bar-container { display: flex; align-items: center; gap: 1rem; }
+.progress-bar { flex-grow: 1; height: 8px; background-color: var(--bg-primary); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background-color: var(--accent-primary); border-radius: 4px; transition: width 0.3s ease-in-out; }
+.progress-text { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
+
+/* Form Actions (Button) */
+.form-actions { display: flex; justify-content: flex-end; }
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.9rem 2rem;
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
+}
+.action-button:hover { filter: brightness(1.1); }
+.action-button:disabled { background-color: var(--bg-card-light); cursor: not-allowed; }
+.action-button.start { background-color: var(--accent-success); color: var(--bg-primary); }
+.action-button.stop { background-color: var(--accent-error); color: var(--text-headings); }
+
+.spinner { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Webcam Styles */
+.webcam-container { text-align: center; }
+.webcam-feed { position: relative; margin: 1.5rem auto; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; background-color: #000; border-radius: var(--border-radius); overflow: hidden; border: 2px solid var(--border-color); }
+.video-player { width: 100%; height: 100%; }
+.webcam-status-indicator {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeInStatus 0.3s ease;
+}
+.webcam-status-indicator.normal { background-color: rgba(50, 222, 132, 0.5); color: #fff; }
+.webcam-status-indicator.anomaly { background-color: rgba(255, 82, 119, 0.7); color: #fff; animation: pulseAnomaly 1s infinite; }
+
+/* Deployed Cameras Section */
+.uploaded-section { margin-top: 4rem; }
+.section-title { font-size: 1.75rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); }
+.uploaded-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.uploaded-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.uploaded-card .card-header { display: flex; justify-content: space-between; align-items: center; }
+.card-camera-info { display: flex; align-items: center; gap: 0.75rem; }
+.card-camera-info h4 { font-size: 1.1rem; }
+.camera-location { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.9rem; }
+.status-indicator { margin-top: auto; padding: 0.3rem 0.75rem; border-radius: 5px; font-weight: 500; font-size: 0.8rem; align-self: flex-start; }
+.status-indicator.normal { background-color: rgba(50, 222, 132, 0.1); color: var(--accent-success); }
+.status-indicator.alert { background-color: rgba(255, 82, 119, 0.1); color: var(--accent-error); }
+.delete-button { background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 0.5rem; border-radius: 50%; transition: all 0.2s ease; }
+.delete-button:hover { color: var(--accent-error); background-color: rgba(255, 82, 119, 0.1); }
+
+/* Keyframe Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInStatus { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseAnomaly { 0% { box-shadow: 0 0 0 0 rgba(255, 82, 119, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255, 82, 119, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 82, 119, 0); } }

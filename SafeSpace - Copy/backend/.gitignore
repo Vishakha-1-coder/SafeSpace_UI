@@ -1,0 +1,5 @@
+# ignore firebase credentials
+backend/firebaseServiceAccountKey.json
+backend/cnn_anomaly_model.keras
+backend/cnn_trained_blackpad.keras
+backend/final_cnn_model.keras

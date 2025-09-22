@@ -1,0 +1,85 @@
+/* Container */
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* Title */
+.profile-title {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: var(--accent-primary);
+}
+
+/* Card */
+.profile-card {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-light) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 520px;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Rows */
+.profile-row {
+  font-size: 1.08rem;
+  margin-bottom: 1.1rem;
+  color: var(--profile-text, #ffffff);
+  letter-spacing: 0.01em;
+}
+
+.profile-row strong {
+  color: var(--profile-label, #ffffff);
+  font-weight: 600;
+  margin-right: 0.5em;
+}
+
+/* Dark theme */
+body[data-theme='dark'] .profile-card {
+  --profile-card-bg: #23272f;
+  --profile-text: #e6e6e6;
+  --profile-label: #8ecae6;
+  background: var(--profile-card-bg);
+  color: var(--profile-text);
+}
+
+/* Utility */
+.text-center {
+  text-align: center;
+}
+.mt-5 {
+  margin-top: 3rem;
+}
+
+/* 🔹 Responsiveness */
+@media (max-width: 768px) {
+  .profile-title {
+    font-size: 1.6rem;
+  }
+  .profile-card {
+    padding: 24px 18px;
+    max-width: 90vw;
+  }
+  .profile-row {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-title {
+    font-size: 1.4rem;
+  }
+  .profile-card {
+    padding: 20px 12px;
+    max-width: 95vw;
+  }
+  .profile-row {
+    font-size: 0.95rem;
+  }
+}
